@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#111">BMW F10 cluster + Arduino Leonardo + MCP2515</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#555">CAN 500 kbit/s · MCP2515 8 MHz · Leonardo SPI only through ICSP header</text>
+
+  <!-- Leonardo -->
+  <rect x="40" y="110" width="310" height="470" rx="14" fill="#eef4ff" stroke="#3b6fd8" stroke-width="2.5"/>
+  <text x="195" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1c3f8f">Arduino Leonardo</text>
+  <text x="65" y="185" font-family="Consolas, monospace" font-size="16" fill="#111">D10  (CS)</text>
+  <text x="65" y="220" font-family="Consolas, monospace" font-size="16" fill="#111">ICSP-3  SCK (D15)</text>
+  <text x="65" y="255" font-family="Consolas, monospace" font-size="16" fill="#111">ICSP-1  MISO (D14)</text>
+  <text x="65" y="290" font-family="Consolas, monospace" font-size="16" fill="#111">ICSP-4  MOSI (D16)</text>
+  <text x="65" y="325" font-family="Consolas, monospace" font-size="16" fill="#111">5V</text>
+  <text x="65" y="360" font-family="Consolas, monospace" font-size="16" fill="#111">GND</text>
+  <text x="65" y="410" font-family="Arial, sans-serif" font-size="13" fill="#555">USB → PC (SimHub, 115200)</text>
+  <text x="65" y="432" font-family="Arial, sans-serif" font-size="13" fill="#555">Питание Леонардо — от USB (5V)</text>
+  <text x="65" y="540" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#b03a2e">SPI на Леонардо — только с ICSP-разъёма!</text>
+
+  <!-- MCP2515 -->
+  <rect x="470" y="110" width="260" height="380" rx="14" fill="#fff6e5" stroke="#d79a24" stroke-width="2.5"/>
+  <text x="600" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#8a5a00">MCP2515</text>
+  <text x="600" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#8a5a00">модуль с кварцем 8 МГц</text>
+  <text x="495" y="185" font-family="Consolas, monospace" font-size="16" fill="#111">CS</text>
+  <text x="495" y="220" font-family="Consolas, monospace" font-size="16" fill="#111">SCK</text>
+  <text x="495" y="255" font-family="Consolas, monospace" font-size="16" fill="#111">SO (MISO)</text>
+  <text x="495" y="290" font-family="Consolas, monospace" font-size="16" fill="#111">SI (MOSI)</text>
+  <text x="495" y="325" font-family="Consolas, monospace" font-size="16" fill="#111">VCC</text>
+  <text x="495" y="360" font-family="Consolas, monospace" font-size="16" fill="#111">GND</text>
+  <text x="495" y="425" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#111">CANH (CAN-H)</text>
+  <text x="495" y="465" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#111">CANL (CAN-L)</text>
+
+  <!-- Cluster -->
+  <rect x="850" y="110" width="310" height="470" rx="14" fill="#eef9f1" stroke="#2f8f56" stroke-width="2.5"/>
+  <text x="1005" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1f6b3d">BMW F10 cluster</text>
+  <text x="875" y="190" font-family="Consolas, monospace" font-size="16" fill="#111">1, 2   +12V</text>
+  <text x="875" y="230" font-family="Consolas, monospace" font-size="16" fill="#111">11     +12V wake-up</text>
+  <text x="875" y="270" font-family="Consolas, monospace" font-size="16" fill="#111">7, 8   GND</text>
+  <text x="875" y="315" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#111">6      CAN-H</text>
+  <text x="875" y="355" font-family="Consolas, monospace" font-size="16" font-weight="bold" fill="#111">12     CAN-L</text>
+  <text x="875" y="405" font-family="Arial, sans-serif" font-size="13" fill="#555">4, 5 — датчик t° (опционально)</text>
+  <text x="875" y="540" font-family="Arial, sans-serif" font-size="13" fill="#1f6b3d">GND приборки = GND Леонардо / БП</text>
+
+  <!-- Leonardo to MCP wires -->
+  <g stroke="#3b6fd8" stroke-width="3" fill="none">
+    <path d="M350 180 C410 180 410 180 470 180"/>
+    <path d="M350 215 C410 215 410 215 470 215"/>
+    <path d="M350 250 C410 250 410 250 470 250"/>
+    <path d="M350 285 C410 285 410 285 470 285"/>
+    <path d="M350 320 C410 320 410 320 470 320"/>
+    <path d="M350 355 C410 355 410 355 470 355"/>
+  </g>
+  <!-- MCP to cluster CAN wires -->
+  <g stroke="#2f8f56" stroke-width="3.5" fill="none">
+    <path d="M730 420 C790 420 790 310 850 310"/>
+    <path d="M730 460 C790 460 790 350 850 350"/>
+  </g>
+
+  <!-- 12V PSU -->
+  <rect x="430" y="580" width="340" height="130" rx="14" fill="#fdeeee" stroke="#c0483c" stroke-width="2.5"/>
+  <text x="600" y="610" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#8e2a20">Блок питания 12 В (≥ 1 А)</text>
+  <text x="455" y="642" font-family="Consolas, monospace" font-size="15" fill="#111">+12V → приборка: pin 1, 2, 11</text>
+  <text x="455" y="670" font-family="Consolas, monospace" font-size="15" fill="#111">GND  → приборка: pin 7, 8</text>
+  <text x="455" y="698" font-family="Consolas, monospace" font-size="14" fill="#8e2a20">GND БП соединить с GND Леонардо (общая земля)</text>
+
+  <!-- note -->
+  <text x="600" y="738" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#666">Модуль MCP2515: терминатор 120 Ом обычно уже установлен на плате. INT можно не подключать.</text>
+</svg>
