@@ -57,7 +57,7 @@
 
 **Общая земля обязательна:** GND приборки, GND блока питания 12 В и GND Leonardo должны быть соединены.
 
-![Схема подключения](docs/wiring_leonardo.svg)
+![Схема подключения](docs/wiring_leonardo.png)
 
 Распиновка разъёма приборки (из проекта CarCluster):
 
@@ -145,7 +145,7 @@ SimHub сам подхватывает ETS2/ATS. Запусти SimHub, зате
 ```
 firmware/f10_leonardo/f10_leonardo.ino   — прошивка для Arduino Leonardo
 simhub/custom_serial_message.js          — JS-сообщение для SimHub Custom Serial Devices
-docs/wiring_leonardo.svg                 — схема подключения
+docs/wiring_leonardo.png                 — схема подключения (PNG, исходник — SVG рядом)
 docs/pinout_bmw_f.jpg                    — распиновка разъёма приборки F10
 ```
 

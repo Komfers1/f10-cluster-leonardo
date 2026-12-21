@@ -42,7 +42,7 @@ Features: speed, tachometer (smooth, 50 Hz CAN updates), P/R/N/D gear, turn sign
 
 Common ground between the cluster, the 12 V PSU and Leonardo is required.
 
-![Wiring](docs/wiring_leonardo.svg)
+![Wiring](docs/wiring_leonardo.png)
 
 ![F10 connector pinout](docs/pinout_bmw_f.jpg)
 
