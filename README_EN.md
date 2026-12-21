@@ -9,7 +9,7 @@ Features: speed, tachometer (smooth, 50 Hz CAN updates), P/R/N/D gear, turn sign
 ## Hardware
 
 - Arduino **Leonardo** (ATmega32u4)
-- **MCP2515** CAN module, **8 MHz** crystal (120 Ω terminator is usually onboard)
+- **MCP2515** CAN module, **8 MHz** crystal
 - BMW F10 instrument cluster
 - 12 V power supply (1 A or more)
 - Wires
@@ -40,7 +40,7 @@ Features: speed, tachometer (smooth, 50 Hz CAN updates), P/R/N/D gear, turn sign
 | 6 | CAN-H → MCP2515 CANH |
 | 12 | CAN-L → MCP2515 CANL |
 
-Common ground between the cluster, the 12 V PSU and Leonardo is required.
+Connect the 12 V PSU GND to cluster pins 7 and 8. Leonardo GND connects only to the MCP2515 GND.
 
 ![Wiring](docs/wiring_leonardo.png)
 
@@ -83,7 +83,7 @@ SimHub detects ETS2/ATS automatically. Start SimHub, then the game.
 
 ## Troubleshooting
 
-- **Cluster not lighting up:** check +12 V on pins 1, 2, 11; GND on 7, 8; CAN-H/L on 6/12; 8 MHz crystal; 120 Ω termination.
+- **Cluster not lighting up:** check +12 V on pins 1, 2, 11; GND on 7, 8; CAN-H/L on 6/12; 8 MHz crystal.
 - **Only the 90 °C temperature shows:** SimHub is not receiving game telemetry or is not connected to Leonardo. SimHub must not say "Waiting for data".
 - **SimHub says "Waiting for data":** enable Data Out in the game, match IP/port with SimHub, check Windows Firewall.
 - **COM port won't open:** close Arduino Serial Monitor, wait ~2 s after connecting (Leonardo resets when the port opens), enable Automatic reconnect.

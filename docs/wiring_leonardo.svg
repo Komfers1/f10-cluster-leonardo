@@ -81,16 +81,12 @@
 <line x1="1020" y1="285" x2="1070" y2="285" stroke="#b23a2f" stroke-width="2.6" stroke-linecap="round"/>
 <circle cx="1020" cy="285" r="4.2" fill="#b23a2f"/>
 <text x="1028" y="705" font-family="Consolas, monospace" font-size="12" fill="#b23a2f" text-anchor="start">+12 В</text>
-<line x1="1070" y1="330" x2="1050" y2="330" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="1050" y1="330" x2="1050" y2="850" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="610" y1="850" x2="1050" y2="850" stroke="#1c1c1c" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="610" y1="455" x2="610" y2="850" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
-<circle cx="610" cy="455" r="4.2" fill="#1c1c1c"/>
-<line x1="820" y1="790" x2="820" y2="850" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
-<circle cx="820" cy="850" r="4.2" fill="#1c1c1c"/>
-<circle cx="1050" cy="850" r="4.2" fill="#1c1c1c"/>
-<text x="64" y="884" font-family="Arial, sans-serif" font-size="12.5" fill="#333333" text-anchor="start">Общая земля: Leonardo + MCP2515 + БП + приборка</text>
-<text x="60" y="920" font-family="Arial, sans-serif" font-size="13.5" fill="#111111" text-anchor="start" font-weight="bold">Примечания:</text>
-<text x="160" y="920" font-family="Arial, sans-serif" font-size="13" fill="#444444" text-anchor="start">1) MCP2515 и приборка — общая земля.   2) Терминатор 120 Ом обычно уже установлен на модуле MCP2515.</text>
-<text x="160" y="944" font-family="Arial, sans-serif" font-size="13" fill="#444444" text-anchor="start">3) INT модуля можно не подключать.   4) Питание Leonardo — только от USB (5 В).</text>
+<line x1="1070" y1="330" x2="1040" y2="330" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1040" y1="330" x2="1040" y2="860" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1040" y1="860" x2="820" y2="860" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="820" y1="790" x2="820" y2="860" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="820" cy="860" r="4.2" fill="#1c1c1c"/>
+<text x="825" y="852" font-family="Consolas, monospace" font-size="12" fill="#1c1c1c" text-anchor="start">GND</text>
+<text x="60" y="906" font-family="Arial, sans-serif" font-size="13.5" fill="#111111" text-anchor="start" font-weight="bold">Примечания:</text>
+<text x="160" y="906" font-family="Arial, sans-serif" font-size="13" fill="#444444" text-anchor="start">1) INT модуля можно не подключать.   2) Питание Leonardo — только от USB (5 В).</text>
 </svg>
