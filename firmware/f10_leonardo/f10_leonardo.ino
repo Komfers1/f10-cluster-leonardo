@@ -81,7 +81,8 @@ bool highBeam = false;
 bool frontFog = false;
 bool rearFog = false;
 bool tractionActive = false;
-bool engineLight = false;
+bool engineLight = false;    // yellow check engine (ETS2 damage warning, >= 15 %)
+bool engineCritical = false; // red check / stop engine (ETS2 critical damage, >= 50 %)
 uint8_t doorMask = 0; // bit0 FL, bit1 FR, bit2 RL, bit3 RR
 uint8_t tireMask = 0; // bit0 FL, bit1 FR, bit2 RL, bit3 RR
 bool gameRunning = false;
@@ -105,6 +106,7 @@ bool lastPressBrake = false;
 bool lastEngineStopped = false;
 bool lastOver160 = false;
 bool lastEngineLight = false;
+bool lastEngineCritical = false;
 bool lastGearbox103 = false;
 bool lastGearbox104 = false;
 bool lastGearbox105 = false;
@@ -512,7 +514,8 @@ void updateAlerts() {
     lastPressBrake = pressBrake;
   }
 
-  // CC-ID 21 / 30: Engine stopped warning with hysteresis
+  // CC-ID 21: engine stopped warning with hysteresis
+  // (CC-ID 30 is reserved for the red critical-damage check engine warning)
   bool engineStoppedNow = lastEngineStopped;
   if (driving && ignition) {
     if (rpmValue < 50) engineStoppedNow = true;
@@ -522,7 +525,6 @@ void updateAlerts() {
   }
   if (engineStoppedNow != lastEngineStopped) {
     sendAlert(21, engineStoppedNow);
-    sendAlert(30, engineStoppedNow);
     lastEngineStopped = engineStoppedNow;
   }
 
@@ -533,12 +535,18 @@ void updateAlerts() {
     lastOver160 = over160;
   }
 
-  // CC-ID 34: check engine (confirmed on the real F10 cluster; lights the yellow MIL)
-  // Other engine-related CC-IDs for manual testing: 29, 31, 33, 50.
+  // CC-ID 34: yellow check engine (confirmed on the real F10 cluster)
   bool cel = engineLight;
   if (cel != lastEngineLight) {
     sendAlert(34, cel);
     lastEngineLight = cel;
+  }
+
+  // CC-ID 30: red "Engine Problem, Stop Engine" (ETS2 critical damage >= 50 %)
+  bool celRed = engineCritical;
+  if (celRed != lastEngineCritical) {
+    sendAlert(30, celRed);
+    lastEngineCritical = celRed;
   }
 
   // CC-ID 39: coolant / oil overheat (kept refreshed every cycle)
@@ -698,6 +706,7 @@ void processJsonMessage(const char *line) {
   rearFog = getJsonLong(line, "fogr", rearFog ? 1 : 0) != 0;
   tractionActive = getJsonLong(line, "tra", tractionActive ? 1 : 0) != 0;
   engineLight = getJsonLong(line, "cel", engineLight ? 1 : 0) != 0;
+  engineCritical = getJsonLong(line, "celr", engineCritical ? 1 : 0) != 0;
   doorMask = (uint8_t)getJsonLong(line, "dor", doorMask);
   tireMask = (uint8_t)getJsonLong(line, "tir", tireMask);
   gamePaused = getJsonLong(line, "pau", 0) != 0;

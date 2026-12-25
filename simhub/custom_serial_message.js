@@ -147,10 +147,18 @@ var outsideT = numberOr(propAny([
 if (outsideT < -40 || outsideT > 87) outsideT = 20;
 outsideT = Math.round(outsideT);
 
-// Check engine: ETS2 lights the yellow engine warning once the engine is damaged
-// (a few percent is enough). Set to 0.01 = 1 % engine damage.
-var engineDamage = numberOr(prop(TRUCK + 'DamageValues.Engine'), 0);
-var checkEngine = engineDamage > 0.01 ? 1 : 0;
+// ETS2 damage indicators (SCS truck interior documentation):
+//   indicator_warning (yellow check / damage warning) -> damage >= 15 %
+//   indicator_stop    (red check / critical damage)   -> damage >= 50 %
+// Game uses the worst damaged truck part (engine, gearbox, cabin, chassis, wheels).
+var damageEngine = numberOr(prop(TRUCK + 'DamageValues.Engine'), 0);
+var damageGearbox = numberOr(prop(TRUCK + 'DamageValues.Transmission'), 0);
+var damageCabin = numberOr(prop(TRUCK + 'DamageValues.Cabin'), 0);
+var damageChassis = numberOr(prop(TRUCK + 'DamageValues.Chassis'), 0);
+var damageWheels = numberOr(prop(TRUCK + 'DamageValues.WheelsAvg'), 0);
+var maxTruckDamage = Math.max(damageEngine, damageGearbox, damageCabin, damageChassis, damageWheels);
+var checkEngine = maxTruckDamage >= 0.15 ? 1 : 0;
+var criticalDamage = maxTruckDamage >= 0.50 ? 1 : 0;
 
 // Clock source: the Windows local clock running SimHub.
 var now = new Date();
@@ -180,6 +188,7 @@ var msg = {
   fogr: 0,
   tra: 0,
   cel: checkEngine,
+  celr: criticalDamage,
   dor: 0,
   tir: 0,
   pau: paused,
