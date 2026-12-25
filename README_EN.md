@@ -55,10 +55,6 @@ Connect the 12 V PSU GND to cluster pins 7 and 8. Leonardo GND connects only to 
 
 After uploading, Leonardo reboots and the COM port may disappear for a couple of seconds.
 
-### CAN sniffer (see what is actually on the bus)
-
-Flash `firmware/can_sniffer/can_sniffer.ino` instead of the main sketch (same wiring, same library), open Serial Monitor at 115200. Every CAN frame is printed as `time_ms  ID  DLC  data`, plus a once-per-second summary `# N frames/s, total ... | IDs: ...`. If it shows `0 frames/s`, nothing is transmitting on the bus. The sniffer sends no data frames but runs in normal mode and ACKs valid frames. Flash `f10_leonardo.ino` back when done.
-
 ## 2. Configure SimHub
 
 Tested with SimHub 9.11.11.
