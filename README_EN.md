@@ -98,3 +98,8 @@ SimHub detects ETS2/ATS automatically. Start SimHub, then the game.
 ## License
 
 GPL-3.0. Based on [r00li/CarCluster](https://github.com/r00li/CarCluster), [JackieZ123430/CarCluster-F10-Enhanced](https://github.com/JackieZ123430/CarCluster-F10-Enhanced) and [coryjfowler/MCP_CAN_lib](https://github.com/coryjfowler/MCP_CAN_lib).
+
+### BeamNG.drive and other SimHub games
+
+In SimHub open the **BeamNG.drive** game configuration, select **Outgauge + motionSim** (default port 63392) and run automatic configuration. In BeamNG the cluster shows speed, RPM, gear, fuel, coolant/oil temperature, turn signals/hazards, handbrake, high beam, Auto Hold and overspeed warning (80 km/h fallback or manual `V<kmh>`). OutGauge does not carry low beam/parking lights, fog lights, damage (check engine), cruise control or trailer; those remain ETS2/ATS-only. Other SimHub games get the generic basics (speed, RPM, gear, fuel, turn signals if exposed, handbrake, clock, Auto Hold, overspeed).
+
