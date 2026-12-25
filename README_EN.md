@@ -113,3 +113,10 @@ In SimHub open the **BeamNG.drive** game configuration and run automatic configu
 | Per-wheel TPMS | manual (C139 etc.) | yes | - | - |
 | Cluster language (Russian), brightness, drive mode | yes | - | - | - |
 
+### Manual gearbox (MT)
+
+**ETS2 / ATS:** detected automatically — Manual / H-Shifter sends forward gears as `M1-M8`; automatic stays `D1-D8`.
+
+**BeamNG.drive / Forza / other games:** the telemetry has no gearbox-type flag, so by default gears are shown as `D1-D6` (gear number is still correct). To show `M1-M6`, set `var FORCE_MANUAL_GEARBOX = true;` at the top of `simhub/custom_serial_message.js` and paste the updated script into SimHub (Custom serial devices -> Update messages -> EDIT).
+
+For the cluster to display the gear digit next to `D`/`M`, code KOMBI with `SPA_SPORT_ENABLE = aktiv` and `SPA_IST_GANG_ENABLE = aktiv` (E-Sys / BimmerCode). Frame `0x3FD` has a 4-bit gear index, so gears above 8 (e.g. 9-12 on a 12-speed gearbox) are shown as `M8`/`D8`. Manual test commands: `GD5`, `GS4`, `GM3` in Serial Monitor (SimHub closed).
