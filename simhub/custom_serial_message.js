@@ -86,31 +86,42 @@ var showLights = numberOr(propAny([
 
 // Steering indicators: both switches On = hazard. Active reflects the flashing phase.
 // Generic SimHub properties (TurnIndicatorLeft/Right) work in BeamNG.drive, ETS2 and other games.
-var left = bool01(propAny([RAW + 'Lights.BlinkerLeftActive', LIGHTS + 'BlinkerLeftActive', 'DataCorePlugin.GameData.TurnIndicatorLeft']));
-var right = bool01(propAny([RAW + 'Lights.BlinkerRightActive', LIGHTS + 'BlinkerRightActive', 'DataCorePlugin.GameData.TurnIndicatorRight']));
-var leftOn = bool01(propAny([RAW + 'Lights.BlinkerLeftOn', LIGHTS + 'BlinkerLeftOn', 'DataCorePlugin.GameData.TurnIndicatorLeft']));
-var rightOn = bool01(propAny([RAW + 'Lights.BlinkerRightOn', LIGHTS + 'BlinkerRightOn', 'DataCorePlugin.GameData.TurnIndicatorRight']));
+var left = bool01(propAny([RAW + 'Lights.BlinkerLeftActive', LIGHTS + 'BlinkerLeftActive', RAW + 'light_Signal_L', 'DataCorePlugin.GameData.TurnIndicatorLeft']));
+var right = bool01(propAny([RAW + 'Lights.BlinkerRightActive', LIGHTS + 'BlinkerRightActive', RAW + 'light_Signal_R', 'DataCorePlugin.GameData.TurnIndicatorRight']));
+var leftOn = bool01(propAny([RAW + 'Lights.BlinkerLeftOn', LIGHTS + 'BlinkerLeftOn', RAW + 'light_Signal_L', 'DataCorePlugin.GameData.TurnIndicatorLeft']));
+var rightOn = bool01(propAny([RAW + 'Lights.BlinkerRightOn', LIGHTS + 'BlinkerRightOn', RAW + 'light_Signal_R', 'DataCorePlugin.GameData.TurnIndicatorRight']));
 if (showLights & 32) { left = 1; leftOn = 1; }
 if (showLights & 64) { right = 1; rightOn = 1; }
-var hazardSwitch = bool01(propAny([LIGHTS + 'HazardWarningLights', RAW + 'Lights.HazardWarningLights']));
+var hazardSwitch = bool01(propAny([LIGHTS + 'HazardWarningLights', RAW + 'Lights.HazardWarningLights', RAW + 'light_HazardEnabled']));
 var hazard = ((leftOn && rightOn) || hazardSwitch) ? 1 : 0;
 
 // Handbrake
 var handbrake = bool01(propAny([
   'DataCorePlugin.GameData.Handbrake',
   RAW + 'Drivetrain.ParkingBrake',
-  BRAKES + 'ParkingBrake'
+  BRAKES + 'ParkingBrake',
+  RAW + 'light_Parkingbrake'
 ]));
 if (!handbrake && (showLights & 4)) handbrake = 1;
 
 // Lights
-var low = bool01(propAny([RAW + 'Lights.LowBeams', LIGHTS + 'BeamLow']));
-var parking = bool01(propAny([RAW + 'Lights.ParkingLights', LIGHTS + 'Parking']));
-var high = bool01(propAny([RAW + 'Lights.HighBeams', LIGHTS + 'BeamHigh']));
+// BeamNG: low beam / fog / tire deflation come from the SH Telemetry Mod
+// (DataCorePlugin.GameRawData.light_LowBeam, light_Fog, wheel_isDeflated_*).
+var low = bool01(propAny([RAW + 'Lights.LowBeams', LIGHTS + 'BeamLow', RAW + 'light_LowBeam']));
+if (!low && bool01(prop(RAW + 'light_LowHighBeam'))) low = 1;
+var parking = bool01(propAny([RAW + 'Lights.ParkingLights', LIGHTS + 'Parking', RAW + 'light_Parking']));
+var high = bool01(propAny([RAW + 'Lights.HighBeams', LIGHTS + 'BeamHigh', RAW + 'light_HighBeam']));
 if (!high && (showLights & 2)) high = 1;
-var frontFog = bool01(propAny([LIGHTS + 'AuxFront', RAW + 'Lights.FrontAux']));
+var frontFog = bool01(propAny([LIGHTS + 'AuxFront', RAW + 'Lights.FrontAux', RAW + 'light_Fog']));
 var beacon = bool01(propAny([LIGHTS + 'Beacon', RAW + 'Lights.Beacon']));
 if (!frontFog && beacon) frontFog = 1;
+
+// TPMS per-wheel warnings (BeamNG SH Telemetry Mod): bit0 FL, bit1 FR, bit2 RL, bit3 RR
+var tireMask = 0;
+if (bool01(prop(RAW + 'wheel_isDeflated_fl'))) tireMask |= 1;
+if (bool01(prop(RAW + 'wheel_isDeflated_fr'))) tireMask |= 2;
+if (bool01(prop(RAW + 'wheel_isDeflated_rl'))) tireMask |= 4;
+if (bool01(prop(RAW + 'wheel_isDeflated_rr'))) tireMask |= 8;
 
 // Backlight brightness (0..100). ETS2 returns 0..1; keep full brightness if missing/zero.
 var backlightRaw = numberOr(prop(LIGHTS + 'DashboardBacklight'), -1);
@@ -143,14 +154,16 @@ if (fuel < 0 || fuel > 100 || !isFinite(fuel)) {
 }
 if (fuel < 0 || fuel > 100 || !isFinite(fuel)) fuel = 50;
 
-// Temperatures: ETS2 truck telemetry, or generic SimHub values (BeamNG OutGauge, etc.)
+// Temperatures: ETS2 truck telemetry, BeamNG SH Telemetry Mod, or generic SimHub values
 var waterT = numberOr(propAny([
   DASH + 'WaterTemperature',
+  RAW + 'waterTemp',
   'DataCorePlugin.GameData.WaterTemperature'
 ]), -999);
 if (waterT < -50 || waterT > 250) waterT = 90;
 var oilT = numberOr(propAny([
   DASH + 'OilTemperature',
+  RAW + 'oilTemp',
   'DataCorePlugin.GameData.OilTemperature'
 ]), -999);
 if (oilT < -50 || oilT > 250) oilT = waterT;
@@ -236,7 +249,7 @@ var msg = {
   cru: cruise,
   trl: trailerAttached,
   dor: 0,
-  tir: 0,
+  tir: tireMask,
   pau: paused,
   run: running,
   hh: hours,
