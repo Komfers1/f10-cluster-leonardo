@@ -17,6 +17,7 @@
 //   S120 (speed), R3000 (rpm), GD / GP / GR / GN / GD5 / GS4 / GM3 (gear),
 //   F50 (fuel %), T90 (coolant °C), O90 (oil °C), E20 (outside °C),
 //   B100 (brightness 0..100), M2 (drive mode 1..7), H1/H0 (handbrake),
+//   V80 (overspeed limit km/h, 0 = off),
 //   I1/I0 (ignition), L1/Q1 (blinkers), K (BC button on steering wheel),
 //   Y<lang> (cluster language byte, e.g. Y14 = Russian, Y2 = English UK, Y3 = English US),
 //   C<id> / X<id> (show / clear CC-ID warning, e.g. C39, C58, C139, C215),
@@ -83,6 +84,9 @@ bool rearFog = false;
 bool tractionActive = false;
 bool engineLight = false;    // yellow check engine (ETS2 damage warning, >= 15 %)
 bool engineCritical = false; // red check / stop engine (ETS2 critical damage, >= 50 %)
+int speedLimitKmh = 80;      // overspeed warning threshold (CC-ID 62), 0 = off
+bool cruiseActive = false;   // cruise control engaged (CC-ID 69)
+bool trailerAttached = false; // trailer coupled (CC-ID 153)
 uint8_t doorMask = 0; // bit0 FL, bit1 FR, bit2 RL, bit3 RR
 uint8_t tireMask = 0; // bit0 FL, bit1 FR, bit2 RL, bit3 RR
 bool gameRunning = false;
@@ -104,9 +108,11 @@ bool lastNeutral = false;
 bool lastAutoHold = false;
 bool lastPressBrake = false;
 bool lastEngineStopped = false;
-bool lastOver160 = false;
+bool lastOverspeed = false;
 bool lastEngineLight = false;
 bool lastEngineCritical = false;
+bool lastCruise = false;
+bool lastTrailer = false;
 bool lastGearbox103 = false;
 bool lastGearbox104 = false;
 bool lastGearbox105 = false;
@@ -491,7 +497,7 @@ void updateAlerts() {
   bool driving = isDrivingContext();
   uint32_t nowMs = millis();
 
-  // CC-ID 58: Auto Hold after 2 s at standstill with ignition on
+  // CC-ID 53: Auto Hold text on the cluster display after 2 s at standstill
   bool wantAutoHold = false;
   if (driving && ignition && speedKmh == 0 && smoothSpeedKmh < 0.3f) {
     if (zeroSpeedStart == 0) zeroSpeedStart = nowMs;
@@ -500,10 +506,10 @@ void updateAlerts() {
     zeroSpeedStart = 0;
   }
   if (wantAutoHold) {
-    sendAlert(58, true);
+    sendAlert(53, true);
     lastAutoHold = true;
   } else if (lastAutoHold) {
-    sendAlert(58, false);
+    sendAlert(53, false);
     lastAutoHold = false;
   }
 
@@ -528,11 +534,25 @@ void updateAlerts() {
     lastEngineStopped = engineStoppedNow;
   }
 
-  // CC-ID 78: speed limit exceeded above 160 km/h
-  bool over160 = driving && speedKmh > 160;
-  if (over160 != lastOver160) {
-    sendAlert(78, over160);
-    lastOver160 = over160;
+  // CC-ID 62: vehicle speed limit exceeded (threshold from ETS2 road limit or 80 km/h)
+  bool overspeed = driving && speedLimitKmh > 0 && speedKmh > speedLimitKmh;
+  if (overspeed != lastOverspeed) {
+    sendAlert(62, overspeed);
+    lastOverspeed = overspeed;
+  }
+
+  // CC-ID 69: cruise control engaged
+  bool cruiseNow = cruiseActive;
+  if (cruiseNow != lastCruise) {
+    sendAlert(69, cruiseNow);
+    lastCruise = cruiseNow;
+  }
+
+  // CC-ID 153: trailer attached
+  bool trailerNow = isLive() && trailerAttached;
+  if (trailerNow != lastTrailer) {
+    sendAlert(153, trailerNow);
+    lastTrailer = trailerNow;
   }
 
   // CC-ID 34: yellow check engine (confirmed on the real F10 cluster)
@@ -707,6 +727,9 @@ void processJsonMessage(const char *line) {
   tractionActive = getJsonLong(line, "tra", tractionActive ? 1 : 0) != 0;
   engineLight = getJsonLong(line, "cel", engineLight ? 1 : 0) != 0;
   engineCritical = getJsonLong(line, "celr", engineCritical ? 1 : 0) != 0;
+  speedLimitKmh = constrain((int)getJsonLong(line, "lim", speedLimitKmh), 0, 200);
+  cruiseActive = getJsonLong(line, "cru", cruiseActive ? 1 : 0) != 0;
+  trailerAttached = getJsonLong(line, "trl", trailerAttached ? 1 : 0) != 0;
   doorMask = (uint8_t)getJsonLong(line, "dor", doorMask);
   tireMask = (uint8_t)getJsonLong(line, "tir", tireMask);
   gamePaused = getJsonLong(line, "pau", 0) != 0;
@@ -739,6 +762,7 @@ void processManualCommand(char *line) {
     case 'E': outsideTemp = constrain((int)number, -40, 87); break;
     case 'B': brightness = (uint8_t)constrain((int)number, 0, 100); break;
     case 'M': driveMode = normalizeDriveMode((int)number); break;
+    case 'V': speedLimitKmh = constrain((int)number, 0, 200); break;
     case 'Y':
       clusterLanguage = (uint8_t)constrain((int)number, 0, 255);
       sendLanguageAndUnits();
@@ -800,6 +824,8 @@ void resetLiveSignals() {
   rearFog = false;
   handbrake = false;
   tractionActive = false;
+  cruiseActive = false;
+  trailerAttached = false;
   gear = 'N';
   gearIndex = 0;
 }

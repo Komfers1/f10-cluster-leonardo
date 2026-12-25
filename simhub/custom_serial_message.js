@@ -160,6 +160,31 @@ var maxTruckDamage = Math.max(damageEngine, damageGearbox, damageCabin, damageCh
 var checkEngine = maxTruckDamage >= 0.15 ? 1 : 0;
 var criticalDamage = maxTruckDamage >= 0.50 ? 1 : 0;
 
+// Speed limit for the overspeed warning (CC-ID 62), km/h.
+// Uses the road speed limit from ETS2 when available, otherwise 80 km/h.
+var DEFAULT_SPEED_LIMIT_KMH = 80;
+var speedLimitRaw = numberOr(propAny([
+  'DataCorePlugin.GameRawData.NavigationValues.SpeedLimit.Kph',
+  'DataCorePlugin.GameRawData.Job.SpeedLimitKmh',
+  'DataCorePlugin.GameData.SpeedLimit'
+]), 0);
+var speedLimit = (speedLimitRaw > 5 && speedLimitRaw <= 200) ? Math.round(speedLimitRaw) : DEFAULT_SPEED_LIMIT_KMH;
+
+// Cruise control enabled
+var cruise = bool01(propAny([
+  'DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.CruiseControl',
+  'DataCorePlugin.GameRawData.Drivetrain.CruiseControl',
+  'DataCorePlugin.GameData.CruiseControl'
+]));
+
+// Trailer attached
+var trailerAttached = bool01(propAny([
+  'DataCorePlugin.GameRawData.Job.TrailerAttached',
+  'DataCorePlugin.GameRawData.TrailerAttached',
+  'DataCorePlugin.GameData.TrailerAttached',
+  'DataCorePlugin.GameRawData.TruckValues.CurrentValues.TrailerAttached'
+]));
+
 // Clock source: the Windows local clock running SimHub.
 var now = new Date();
 var hours = now.getHours();
@@ -189,6 +214,9 @@ var msg = {
   tra: 0,
   cel: checkEngine,
   celr: criticalDamage,
+  lim: speedLimit,
+  cru: cruise,
+  trl: trailerAttached,
   dor: 0,
   tir: 0,
   pau: paused,
