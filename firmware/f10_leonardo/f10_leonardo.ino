@@ -527,10 +527,11 @@ void updateAlerts() {
     lastOver160 = over160;
   }
 
-  // CC-ID 50: check engine
+  // CC-ID 31: check engine (Engine Problem, Increased Emissions)
+  // Other engine-related CC-IDs for manual testing: 29, 33, 34, 50.
   bool cel = engineLight;
   if (cel != lastEngineLight) {
-    sendAlert(50, cel);
+    sendAlert(31, cel);
     lastEngineLight = cel;
   }
 

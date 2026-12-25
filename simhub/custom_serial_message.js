@@ -147,9 +147,10 @@ var outsideT = numberOr(propAny([
 if (outsideT < -40 || outsideT > 87) outsideT = 20;
 outsideT = Math.round(outsideT);
 
-// Check engine: engine damage above ~30 %
+// Check engine: ETS2 lights the yellow engine warning once the engine is damaged
+// (a few percent is enough). Set to 0.01 = 1 % engine damage.
 var engineDamage = numberOr(prop(TRUCK + 'DamageValues.Engine'), 0);
-var checkEngine = engineDamage > 0.3 ? 1 : 0;
+var checkEngine = engineDamage > 0.01 ? 1 : 0;
 
 // Clock source: the Windows local clock running SimHub.
 var now = new Date();
