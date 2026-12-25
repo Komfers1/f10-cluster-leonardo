@@ -103,3 +103,17 @@ GPL-3.0. Based on [r00li/CarCluster](https://github.com/r00li/CarCluster), [Jack
 
 In SimHub open the **BeamNG.drive** game configuration and run automatic configuration. With **SH Telemetry Mod** (recommended) the cluster gets low beam, high beam, fog lights, turn signals/hazards, handbrake, per-wheel TPMS (`wheel_isDeflated_*`), coolant/oil temperature, fuel, speed, RPM, gear, Auto Hold and overspeed warning (80 km/h fallback or manual `V<kmh>`). With **Outgauge + motionSim** (port 63392, no mod) everything above works except low beam/fog/TPMS (not carried by OutGauge). Damage (check engine), cruise control and trailer are not available in BeamNG. Other SimHub games get the generic basics (speed, RPM, gear, fuel, turn signals if exposed, handbrake, clock, Auto Hold, overspeed).
 
+### Game compatibility
+
+| Feature | ETS2 / ATS | BeamNG (SH Telemetry Mod) | BeamNG (OutGauge) | Forza Horizon 4/5 and others |
+|---|---|---|---|---|
+| Speed, RPM, gear, fuel, clock | yes | yes | yes | yes |
+| Coolant / oil temperature | yes | yes | yes | if game exposes it |
+| Turn signals, hazards, handbrake | yes | yes | yes | if game exposes them |
+| Low / high beam / fog lights | yes | yes | high beam only | - |
+| Auto Hold, overspeed warning | yes | yes | yes | yes |
+| Yellow / red Check Engine | yes (damage 15% / 50%) | - | - | - |
+| Cruise control (CC-ID 69), trailer (CC-ID 153) | yes | - | - | - |
+| Per-wheel TPMS | manual (C139 etc.) | yes | - | - |
+| Cluster language (Russian), brightness, drive mode | yes | - | - | - |
+
