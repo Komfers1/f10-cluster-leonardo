@@ -533,11 +533,11 @@ void updateAlerts() {
     lastOver160 = over160;
   }
 
-  // CC-ID 31: check engine (Engine Problem, Increased Emissions)
-  // Other engine-related CC-IDs for manual testing: 29, 33, 34, 50.
+  // CC-ID 34: check engine (confirmed on the real F10 cluster; lights the yellow MIL)
+  // Other engine-related CC-IDs for manual testing: 29, 31, 33, 50.
   bool cel = engineLight;
   if (cel != lastEngineLight) {
-    sendAlert(31, cel);
+    sendAlert(34, cel);
     lastEngineLight = cel;
   }
 
