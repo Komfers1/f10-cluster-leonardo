@@ -52,12 +52,31 @@ var rpm = numberOr(propAny([
   DASH + 'RPM'
 ]), 0);
 
-// Gear letter + forward gear index + mode (D / S / M)
+// Gear letter + forward gear index + mode (D / S / M).
+// Manual gearbox detection: ETS2 shifter type 3 = Manual, 4 = H-Shifter
+// (DataCorePlugin.GameRawData.TruckValues.ConstantsValues.MotorValues.ShifterTypeValue;
+// legacy ETS2 path: DataCorePlugin.GameRawData.Drivetrain.ShifterType string).
+// Set FORCE_MANUAL_GEARBOX = true to always show forward gears as M1..M8
+// (for BeamNG.drive / Forza / other games with manual gearbox).
+var FORCE_MANUAL_GEARBOX = false;
+var manualGearbox = FORCE_MANUAL_GEARBOX;
+var shifterRaw = propAny([
+  RAW + 'TruckValues.ConstantsValues.MotorValues.ShifterTypeValue',
+  RAW + 'Drivetrain.ShifterType'
+]);
+if (typeof shifterRaw === 'string') {
+  var shifterText = shifterRaw.toLowerCase();
+  if (shifterText.indexOf('manual') >= 0 || shifterText.indexOf('hshift') >= 0) manualGearbox = true;
+} else {
+  var shifterNum = numberOr(shifterRaw, -1);
+  if (shifterNum === 3 || shifterNum === 4) manualGearbox = true;
+}
+
 var gearRaw = prop('DataCorePlugin.GameData.Gear');
 var gearText = String(gearRaw === null || typeof gearRaw === 'undefined' ? 'N' : gearRaw).toUpperCase();
 var gearLetter = 'D';
 var gearIndex = 0;
-var gearMode = 'D';
+var gearMode = manualGearbox ? 'M' : 'D';
 var numMatch = gearText.match(/-?[0-9]+/);
 var gearNum = numMatch ? parseInt(numMatch[0], 10) : NaN;
 
@@ -74,6 +93,17 @@ if (gearText === 'P' || gearText.indexOf('P') === 0) {
   gearLetter = gearMode;
   if (isFinite(gearNum) && gearNum > 0) {
     gearIndex = Math.min(8, Math.round(gearNum));
+  }
+}
+
+// Fallback: if generic Gear had no digit (e.g. "D", "M", empty), use the ETS2
+// selected gear index (-1 = R, 0 = N, 1.. = forward).
+if (gearLetter !== 'P' && gearLetter !== 'R' && gearLetter !== 'N' && gearIndex === 0) {
+  var selectedGear = numberOr(prop(TRUCK + 'MotorValues.GearValues.Selected'), 0);
+  if (selectedGear < 0) {
+    gearLetter = 'R';
+  } else if (selectedGear > 0) {
+    gearIndex = Math.min(8, Math.round(selectedGear));
   }
 }
 
