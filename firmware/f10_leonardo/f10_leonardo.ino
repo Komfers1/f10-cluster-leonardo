@@ -18,6 +18,7 @@
 //   F50 (fuel %), T90 (coolant °C), O90 (oil °C), E20 (outside °C),
 //   B100 (brightness 0..100), M2 (drive mode 1..7), H1/H0 (handbrake),
 //   I1/I0 (ignition), L1/Q1 (blinkers), K (BC button on steering wheel),
+//   Y<lang> (cluster language byte, e.g. Y14 = Russian, Y2 = English UK, Y3 = English US),
 //   C<id> / X<id> (show / clear CC-ID warning, e.g. C39, C58, C139, C215),
 //   A (return to automatic warnings)
 //
@@ -41,6 +42,9 @@ constexpr float RPM_NEEDLE_EASING = 0.08f;
 constexpr bool ENABLE_EXPERIMENTAL_CLOCK_FRAME = true; // CAN ID 0x39E
 constexpr int MAX_RPM_VALUE = 6000;
 constexpr int MAX_SPEED_VALUE = 260;
+// 0x291 byte 0 language: 0x02 English UK, 0x03 English US, 0x04 Spanish,
+// 0x0E Russian, 0x12 Polish. Can be changed live with manual command Y<num>.
+constexpr uint8_t CLUSTER_LANGUAGE_DEFAULT = 0x0E;
 
 MCP_CAN CAN(CAN_CS);
 
@@ -51,6 +55,7 @@ int fuelPercent = 50;
 int outsideTemp = 20;
 uint8_t brightness = 100;
 uint8_t driveMode = 2; // 1 Traction, 2 Comfort, 4 Sport, 5 Sport+, 6 DSC off, 7 Eco Pro
+uint8_t clusterLanguage = CLUSTER_LANGUAGE_DEFAULT;
 int clockHours = 12;
 int clockMinutes = 0;
 bool clockTimeReceived = false;
@@ -349,7 +354,8 @@ void sendOutsideTemperature() {
 }
 
 void sendLanguageAndUnits() {
-  uint8_t frame[8] = { 0x01, 18, 89, 0x00, 0x00, 0x00, 0x00, 0x00 };
+  // byte0: language, byte1: 0x12 = Celsius, byte2: 0x59 = metric (km, l/100km)
+  uint8_t frame[8] = { clusterLanguage, 18, 89, 0x00, 0x00, 0x00, 0x00, 0x00 };
   sendRaw(0x291, frame, 8);
 }
 
@@ -724,6 +730,10 @@ void processManualCommand(char *line) {
     case 'E': outsideTemp = constrain((int)number, -40, 87); break;
     case 'B': brightness = (uint8_t)constrain((int)number, 0, 100); break;
     case 'M': driveMode = normalizeDriveMode((int)number); break;
+    case 'Y':
+      clusterLanguage = (uint8_t)constrain((int)number, 0, 255);
+      sendLanguageAndUnits();
+      break;
     case 'K': buttonPending = true; buttonPressed = false; break;
     case 'C':
     case 'X': {
