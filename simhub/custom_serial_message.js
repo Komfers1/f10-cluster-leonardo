@@ -1,6 +1,7 @@
 // SimHub > Settings > Plugins > Custom serial devices > message
-// Enable "Use JavaScript". Recommended update rate: 60 Hz (30–60 Hz), using a newline terminator.
-// Uses established SimHub properties for ETS2/ATS; fuel is always included.
+// Enable "Use JavaScript". Recommended update rate: 60 Hz (30-60 Hz), newline terminator.
+// Works with ETS2 / ATS (SCS SDK raw data + SimHub GameData fallback) and
+// still sends the fields used by Forza Horizon via SimHub GameData.
 function prop(name) {
   try {
     var v = $prop(name);
@@ -8,6 +9,14 @@ function prop(name) {
   } catch (e) {
     return null;
   }
+}
+
+function propAny(names) {
+  for (var i = 0; i < names.length; i++) {
+    var v = prop(names[i]);
+    if (v !== null && typeof v !== 'undefined' && v !== '') return v;
+  }
+  return null;
 }
 
 function numberOr(v, fallback) {
@@ -26,39 +35,88 @@ function bool01(v) {
   return isFinite(n) && n !== 0 ? 1 : 0;
 }
 
-// These are the standard SimHub GameData property paths.
-var speed = numberOr(prop('DataCorePlugin.GameData.SpeedKmh'), 0);
-var rpm = numberOr(prop('DataCorePlugin.GameData.Rpms'), 0);
+var RAW = 'DataCorePlugin.GameRawData.';
+var TRUCK = RAW + 'TruckValues.CurrentValues.';
+var DASH = TRUCK + 'DashboardValues.';
+var LIGHTS = TRUCK + 'LightsValues.';
+var BRAKES = TRUCK + 'MotorValues.BrakeValues.';
+var WARN = DASH + 'WarningValues.';
+
+// Speed and RPM
+var speed = numberOr(propAny([
+  'DataCorePlugin.GameData.SpeedKmh',
+  DASH + 'Speed.Kph'
+]), 0);
+var rpm = numberOr(propAny([
+  'DataCorePlugin.GameData.Rpms',
+  DASH + 'RPM'
+]), 0);
+
+// Gear letter + forward gear index + mode (D / S / M)
 var gearRaw = prop('DataCorePlugin.GameData.Gear');
 var gearText = String(gearRaw === null || typeof gearRaw === 'undefined' ? 'N' : gearRaw).toUpperCase();
+var gearLetter = 'D';
+var gearIndex = 0;
+var gearMode = 'D';
+var numMatch = gearText.match(/-?[0-9]+/);
+var gearNum = numMatch ? parseInt(numMatch[0], 10) : NaN;
 
-var gear = 'D';
-if (gearText === 'R' || gearText.indexOf('R') === 0 ||
-    (isFinite(Number(gearText)) && Number(gearText) < 0)) {
-  gear = 'R';
-} else if (gearText === 'N' ||
-           (isFinite(Number(gearText)) && Number(gearText) === 0)) {
-  gear = 'N';
+if (gearText === 'P' || gearText.indexOf('P') === 0) {
+  gearLetter = 'P';
+} else if (gearText === 'R' || gearText.indexOf('R') === 0 ||
+           (isFinite(gearNum) && gearNum < 0)) {
+  gearLetter = 'R';
+} else if (gearText === 'N' || (isFinite(gearNum) && gearNum === 0)) {
+  gearLetter = 'N';
+} else {
+  if (gearText.indexOf('S') === 0) gearMode = 'S';
+  else if (gearText.indexOf('M') === 0) gearMode = 'M';
+  gearLetter = gearMode;
+  if (isFinite(gearNum) && gearNum > 0) {
+    gearIndex = Math.min(8, Math.round(gearNum));
+  }
 }
 
-// Indicator switch states: both On = hazard. Active reflects the flashing phase.
-var left = bool01(prop('DataCorePlugin.GameRawData.Lights.BlinkerLeftActive'));
-var right = bool01(prop('DataCorePlugin.GameRawData.Lights.BlinkerRightActive'));
-var leftOn = bool01(prop('DataCorePlugin.GameRawData.Lights.BlinkerLeftOn'));
-var rightOn = bool01(prop('DataCorePlugin.GameRawData.Lights.BlinkerRightOn'));
-var hazard = (leftOn && rightOn) ? 1 : 0;
+// Steering indicators: both switches On = hazard. Active reflects the flashing phase.
+var left = bool01(propAny([RAW + 'Lights.BlinkerLeftActive', LIGHTS + 'BlinkerLeftActive']));
+var right = bool01(propAny([RAW + 'Lights.BlinkerRightActive', LIGHTS + 'BlinkerRightActive']));
+var leftOn = bool01(propAny([RAW + 'Lights.BlinkerLeftOn', LIGHTS + 'BlinkerLeftOn']));
+var rightOn = bool01(propAny([RAW + 'Lights.BlinkerRightOn', LIGHTS + 'BlinkerRightOn']));
+var hazardSwitch = bool01(propAny([LIGHTS + 'HazardWarningLights', RAW + 'Lights.HazardWarningLights']));
+var hazard = ((leftOn && rightOn) || hazardSwitch) ? 1 : 0;
 
-var handbrake = bool01(prop('DataCorePlugin.GameData.Handbrake'));
-if (!handbrake) handbrake = bool01(prop('DataCorePlugin.GameRawData.Drivetrain.ParkingBrake'));
-var low = bool01(prop('DataCorePlugin.GameRawData.Lights.LowBeams'));
-var parking = bool01(prop('DataCorePlugin.GameRawData.Lights.ParkingLights'));
-var high = bool01(prop('DataCorePlugin.GameRawData.Lights.HighBeams'));
+// Handbrake
+var handbrake = bool01(propAny([
+  'DataCorePlugin.GameData.Handbrake',
+  RAW + 'Drivetrain.ParkingBrake',
+  BRAKES + 'ParkingBrake'
+]));
+
+// Lights
+var low = bool01(propAny([RAW + 'Lights.LowBeams', LIGHTS + 'BeamLow']));
+var parking = bool01(propAny([RAW + 'Lights.ParkingLights', LIGHTS + 'Parking']));
+var high = bool01(propAny([RAW + 'Lights.HighBeams', LIGHTS + 'BeamHigh']));
+var frontFog = bool01(propAny([LIGHTS + 'AuxFront', RAW + 'Lights.FrontAux']));
+var beacon = bool01(propAny([LIGHTS + 'Beacon', RAW + 'Lights.Beacon']));
+if (!frontFog && beacon) frontFog = 1;
+
+// Backlight brightness (0..100). ETS2 returns 0..1; keep full brightness if missing/zero.
+var backlightRaw = numberOr(prop(LIGHTS + 'DashboardBacklight'), -1);
+var brightness = 100;
+if (backlightRaw > 0.05) {
+  brightness = backlightRaw <= 1.0 ? Math.round(backlightRaw * 100) : Math.round(backlightRaw);
+  brightness = Math.max(0, Math.min(100, brightness));
+}
+
+// Game state
 var paused = bool01(prop('DataCorePlugin.GamePaused'));
-if (!paused) paused = bool01(prop('DataCorePlugin.GameRawData.Paused'));
+if (!paused) paused = bool01(propAny([RAW + 'Paused', DASH + 'Paused']));
 var running = bool01(prop('DataCorePlugin.GameRunning'));
+if (!running) running = bool01(propAny([DASH + 'EngineEnabled', TRUCK + 'EngineEnabled']));
+if (!running && rpm > 50) running = 1;
 
-// FuelPercent is a 0..100 property. Fall back to Fuel / MaxFuel if unavailable.
-var fuel = numberOr(prop('DataCorePlugin.GameData.FuelPercent'), -1);
+// Fuel 0..100 %
+var fuel = numberOr(propAny(['DataCorePlugin.GameData.FuelPercent', 'DataCorePlugin.GameData.FuelPercentRemaining']), -1);
 if (fuel < 0 || fuel > 100) {
   var fuelAmount = numberOr(prop('DataCorePlugin.GameData.Fuel'), -1);
   var fuelMaximum = numberOr(prop('DataCorePlugin.GameData.MaxFuel'), -1);
@@ -66,12 +124,34 @@ if (fuel < 0 || fuel > 100) {
     fuel = 100.0 * fuelAmount / fuelMaximum;
   }
 }
-// Always send the field so the Arduino Leonardo cannot silently retain a stale 50% value.
-// 50 is only a safe fallback if SimHub exposes neither fuel property.
+if (fuel < 0 || fuel > 100 || !isFinite(fuel)) {
+  var rawFuel = numberOr(prop(DASH + 'FuelValue.Amount'), -1);
+  var rawCapacity = numberOr(prop(RAW + 'TruckValues.ConstantsValues.CapacityValues.Fuel'), -1);
+  if (rawFuel >= 0 && rawCapacity > 0) fuel = 100.0 * rawFuel / rawCapacity;
+}
 if (fuel < 0 || fuel > 100 || !isFinite(fuel)) fuel = 50;
 
+// Temperatures from ETS2 truck telemetry
+var waterT = numberOr(prop(DASH + 'WaterTemperature'), -999);
+if (waterT < -50 || waterT > 250) waterT = 90;
+var oilT = numberOr(prop(DASH + 'OilTemperature'), waterT);
+if (oilT < -50 || oilT > 250) oilT = waterT;
+waterT = Math.round(Math.max(50, Math.min(150, waterT)));
+oilT = Math.round(Math.max(0, Math.min(200, oilT)));
+
+// Outside temperature (not available in ETS2 -> 20 C fallback)
+var outsideT = numberOr(propAny([
+  'DataCorePlugin.GameData.AirTemperature',
+  'DataCorePlugin.GameData.AmbientTemperature'
+]), 20);
+if (outsideT < -40 || outsideT > 87) outsideT = 20;
+outsideT = Math.round(outsideT);
+
+// Check engine: engine damage above ~30 %
+var engineDamage = numberOr(prop(TRUCK + 'DamageValues.Engine'), 0);
+var checkEngine = engineDamage > 0.3 ? 1 : 0;
+
 // Clock source: the Windows local clock running SimHub.
-// The Arduino Leonardo sends experimental CAN 0x39E frames from these values once per second.
 var now = new Date();
 var hours = now.getHours();
 var minutes = now.getMinutes();
@@ -79,9 +159,15 @@ var minutes = now.getMinutes();
 var msg = {
   action: 10,
   spe: Math.round(Math.max(0, Math.min(260, speed))),
-  gea: gear,
+  gea: gearLetter,
+  gix: gearIndex,
   rpm: Math.round(Math.max(0, Math.min(6000, rpm))),
   fuel: Math.round(Math.max(0, Math.min(100, fuel))),
+  ct: waterT,
+  ot: oilT,
+  oat: outsideT,
+  brt: brightness,
+  drm: 2,
   lft: left,
   rit: right,
   haz: hazard,
@@ -89,7 +175,12 @@ var msg = {
   low: low,
   par: parking,
   high: high,
+  fogf: frontFog,
+  fogr: 0,
   tra: 0,
+  cel: checkEngine,
+  dor: 0,
+  tir: 0,
   pau: paused,
   run: running,
   hh: hours,
