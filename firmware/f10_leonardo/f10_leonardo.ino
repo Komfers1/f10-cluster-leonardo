@@ -320,9 +320,9 @@ void sendKeepAliveFrames() {
   memset(ahb, highBeam ? 0x02 : 0x01, sizeof(ahb));
   sendRaw(0x36A, ahb, 8);
 
-  uint8_t ass[8];
-  memset(ass, ignition ? 0x1A : 0xE6, sizeof(ass));
-  sendRaw(0x30B, ass, 8);
+  // 0x30B (Auto Start/Stop keep-alive) is intentionally NOT sent:
+  // on F20 clusters it lights the crossed-out "A START/STOP" icon and
+  // hides the drive mode (COMFORT+) in the display. F10 does not need it.
 
   (void)c;
 }
