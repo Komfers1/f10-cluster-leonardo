@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#fff"/>
+<text x="50" y="44" font-family="Arial, sans-serif" font-size="24" fill="#111" text-anchor="start" font-weight="bold">MERCEDES-BENZ W221 KOMBI — Arduino Leonardo + MCP2515</text>
+<text x="50" y="70" font-family="Arial, sans-serif" font-size="14" fill="#555" text-anchor="start">Схема соединений · CAN F 500 кбит/с · MCP2515 8 МГц · терминатор 120 Ом включён</text>
+<line x1="50" y1="86" x2="1350" y2="86" stroke="#ccc" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="50" y="120" width="380" height="500" rx="2" fill="#fbfbfc" stroke="#222" stroke-width="1.8"/>
+<text x="240" y="152" font-family="Consolas, monospace" font-size="17" fill="#111" text-anchor="middle" font-weight="bold">ARDUINO LEONARDO</text>
+<text x="70" y="185" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">D10 (CS)</text>
+<rect x="425" y="175" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="70" y="235" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">ICSP-3  SCK (D15)</text>
+<rect x="425" y="225" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="70" y="285" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">ICSP-1  MISO (D14)</text>
+<rect x="425" y="275" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="70" y="335" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">ICSP-4  MOSI (D16)</text>
+<rect x="425" y="325" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="70" y="405" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">+5V</text>
+<rect x="425" y="395" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="70" y="455" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">GND</text>
+<rect x="425" y="445" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="70" y="520" font-family="Arial, sans-serif" font-size="13" fill="#444" text-anchor="start">USB → ПК (SimHub, 115200)</text>
+<text x="70" y="545" font-family="Arial, sans-serif" font-size="13" fill="#444" text-anchor="start">Питание платы — 5 В от USB</text>
+<text x="70" y="590" font-family="Arial, sans-serif" font-size="13" fill="#b23a2f" text-anchor="start" font-weight="bold">SPI Leonardo — только разъём ICSP!</text>
+<rect x="580" y="120" width="320" height="470" rx="2" fill="#fbfbfc" stroke="#222" stroke-width="1.8"/>
+<text x="740" y="152" font-family="Consolas, monospace" font-size="17" fill="#111" text-anchor="middle" font-weight="bold">MCP2515</text>
+<text x="740" y="174" font-family="Arial, sans-serif" font-size="12.5" fill="#555" text-anchor="middle">модуль CAN · кварц 8 МГц</text>
+<text x="600" y="185" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">CS</text>
+<rect x="575" y="175" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="600" y="235" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">SCK</text>
+<rect x="575" y="225" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="600" y="285" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">SO (MISO)</text>
+<rect x="575" y="275" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="600" y="335" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">SI (MOSI)</text>
+<rect x="575" y="325" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="600" y="405" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">VCC</text>
+<rect x="575" y="395" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="600" y="455" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">GND</text>
+<rect x="575" y="445" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="515" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="end">CANH</text>
+<rect x="895" y="505" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="880" y="565" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="end">CANL</text>
+<rect x="895" y="555" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="600" y="610" font-family="Arial, sans-serif" font-size="12.5" fill="#b23a2f" text-anchor="start" font-weight="bold">терминатор 120 Ом: джампер ON</text>
+<rect x="1050" y="120" width="300" height="520" rx="2" fill="#fbfbfc" stroke="#222" stroke-width="1.8"/>
+<text x="1200" y="152" font-family="Consolas, monospace" font-size="17" fill="#111" text-anchor="middle" font-weight="bold">MERCEDES W221 KOMBI</text>
+<text x="1200" y="174" font-family="Arial, sans-serif" font-size="12.5" fill="#555" text-anchor="middle">разъём приборной панели</text>
+<text x="1072" y="235" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">4, 5   +12 В</text>
+<rect x="1045" y="225" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="1072" y="295" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">1, 2, 3, 9   GND</text>
+<rect x="1045" y="285" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="1072" y="515" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">13     CAN-H</text>
+<rect x="1045" y="505" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="1072" y="565" font-family="Consolas, monospace" font-size="15" fill="#111" text-anchor="start">12     CAN-L</text>
+<rect x="1045" y="555" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="1072" y="625" font-family="Arial, sans-serif" font-size="12.5" fill="#666" text-anchor="start">CAN F · 500 кбит/с</text>
+<rect x="560" y="670" width="340" height="100" rx="2" fill="#fbfbfc" stroke="#222" stroke-width="1.8"/>
+<text x="730" y="700" font-family="Arial, sans-serif" font-size="15" fill="#111" text-anchor="middle" font-weight="bold">Блок питания 12 В (≥ 1 А)</text>
+<text x="578" y="738" font-family="Consolas, monospace" font-size="14" fill="#111" text-anchor="start">+12 В</text>
+<rect x="895" y="728" width="10" height="10" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<text x="578" y="772" font-family="Consolas, monospace" font-size="14" fill="#111" text-anchor="start">GND</text>
+<line x1="430" y1="180" x2="580" y2="180" stroke="#245b9c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430" y1="230" x2="580" y2="230" stroke="#245b9c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430" y1="280" x2="580" y2="280" stroke="#245b9c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430" y1="330" x2="580" y2="330" stroke="#245b9c" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430" y1="400" x2="580" y2="400" stroke="#b23a2f" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="430" y1="450" x2="580" y2="450" stroke="#1c1c1c" stroke-width="2.2" stroke-linecap="round"/>
+<text x="505" y="173" font-family="Consolas, monospace" font-size="11.5" fill="#666" text-anchor="middle">CS</text>
+<text x="505" y="223" font-family="Consolas, monospace" font-size="11.5" fill="#666" text-anchor="middle">SCK</text>
+<text x="505" y="273" font-family="Consolas, monospace" font-size="11.5" fill="#666" text-anchor="middle">MISO</text>
+<text x="505" y="323" font-family="Consolas, monospace" font-size="11.5" fill="#666" text-anchor="middle">MOSI</text>
+<text x="505" y="393" font-family="Consolas, monospace" font-size="11.5" fill="#666" text-anchor="middle">+5 В</text>
+<text x="505" y="443" font-family="Consolas, monospace" font-size="11.5" fill="#666" text-anchor="middle">GND</text>
+<line x1="900" y1="510" x2="1050" y2="510" stroke="#1a5fb4" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="900" y1="560" x2="1050" y2="560" stroke="#c26a00" stroke-width="2.8" stroke-linecap="round"/>
+<text x="975" y="497" font-family="Consolas, monospace" font-size="11.5" fill="#1a5fb4" text-anchor="middle">CAN-H</text>
+<text x="975" y="547" font-family="Consolas, monospace" font-size="11.5" fill="#c26a00" text-anchor="middle">CAN-L</text>
+<line x1="900" y1="733" x2="960" y2="733" stroke="#b23a2f" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="960" y1="733" x2="960" y2="230" stroke="#b23a2f" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="960" y1="230" x2="1050" y2="230" stroke="#b23a2f" stroke-width="2.6" stroke-linecap="round"/>
+<text x="968" y="715" font-family="Consolas, monospace" font-size="12" fill="#b23a2f" text-anchor="start">+12 В</text>
+<line x1="820" y1="770" x2="820" y2="790" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="820" y1="790" x2="1000" y2="790" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1000" y1="790" x2="1000" y2="290" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1000" y1="290" x2="1050" y2="290" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="830" y="782" font-family="Consolas, monospace" font-size="12" fill="#1c1c1c" text-anchor="start">GND</text>
+<text x="50" y="800" font-family="Arial, sans-serif" font-size="12.5" fill="#444" text-anchor="start">Примечание: для CAN соедини GND MCP2515/Leonardo с GND блока питания 12 В (MCP2515 GND через USB — общий с Leonardo). Терминатор 120 Ом обязателен.</text>
+</svg>

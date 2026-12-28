@@ -120,3 +120,17 @@ In SimHub open the **BeamNG.drive** game configuration and run automatic configu
 **BeamNG.drive / Forza / other games:** the telemetry has no gearbox-type flag, so by default gears are shown as `D1-D6` (gear number is still correct). To show `M1-M6`, set `var FORCE_MANUAL_GEARBOX = true;` at the top of `simhub/custom_serial_message.js` and paste the updated script into SimHub (Custom serial devices -> Update messages -> EDIT).
 
 For the cluster to display the gear digit next to `D`/`M`, code KOMBI with `SPA_SPORT_ENABLE = aktiv` and `SPA_IST_GANG_ENABLE = aktiv` (E-Sys / BimmerCode). Frame `0x3FD` has a 4-bit gear index, so gears above 8 (e.g. 9-12 on a 12-speed gearbox) are shown as `M8`/`D8`. Manual test commands: `GD5`, `GS4`, `GM3` in Serial Monitor (SimHub closed).
+
+### Mercedes-Benz W221 (S-Class)
+
+A separate firmware for W221 lives in `firmware/w221_leonardo/w221_leonardo.ino` (port of CarCluster MercedesW221Cluster to Leonardo + MCP2515). The F10 firmware does not work for W221 (different CAN IDs/frames). The same SimHub JSON (`simhub/custom_serial_message.js`) and Custom Serial setup are used.
+
+**Wiring (CAN F, 500 kbit/s):** pins 1, 2, 3, 9 -> GND; pins 4, 5 -> +12 V; pin 12 -> CAN-L; pin 13 -> CAN-H. **120 ohm termination is required** (enable MCP2515 terminator jumper). Connect MCP2515/Leonardo GND to the 12 V PSU GND. Leonardo -> MCP2515 wiring is the same as F10 (CS=D10, SPI via ICSP).
+
+![W221 wiring](docs/wiring_w221.png)
+
+![W221 pinout](docs/pinout_w221.jpg)
+
+**Works:** speed, tachometer, gear (P/R/N/D and manual M1-M7), coolant temperature, fuel, turn signals/hazards, handbrake, ABS/ESP, door open, high beam, outside temperature (via CAN, no sensor needed), drive mode Comfort/Sport/Sport+/Eco, steering wheel buttons. Manual commands: `S120`, `R3000`, `GP/GR/GN/GD/GM3`, `F50`, `T90`, `E20`, `H1/H0`, `D1/D0`, `L1/Q1`, `K`/`K1..K5`, `I1/I0`.
+
+**Limitations:** BMW Check Control warnings and Russian language frame `0x291` are F10-only; some secondary W221 indicators (TPMS, Distronic, etc.) are not implemented in the base port. Speed limit 260 km/h, RPM limit 6000.
