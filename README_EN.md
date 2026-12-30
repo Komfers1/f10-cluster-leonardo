@@ -2,7 +2,7 @@
 
 Drive a real BMW F10 instrument cluster (tested with `9291416-01`) from a PC using **Arduino Leonardo + MCP2515**. Telemetry comes from **SimHub**, so it works with **ETS2 / ATS**, **Forza Horizon 4 / 5** and other SimHub-supported games.
 
-Features: speed, tachometer (smooth, 50 Hz CAN updates), P/R/N/D/S/M gear + forward gear index, turn signals and hazards, handbrake, lights (incl. front fog/aux), fuel level, coolant and oil temperature, outside temperature, backlight brightness, drive mode, MPG bar, clock (`0x39E`), Check Control warnings (Auto Hold, neutral, overheat, Check Engine, 160 km/h, DSC, doors, TPMS), steering-wheel BC button and extended gateway keep-alive frames. For ETS2, paste the updated `simhub/custom_serial_message.js` (sends temperatures, brightness, gear index, fog/aux light and check-engine fields). Manual Serial Monitor test commands are listed in `firmware/f10_leonardo/f10_leonardo.ino`.
+Features: speed, tachometer (smooth, 50 Hz CAN updates), P/R/N/D/S/M gear + forward gear index, turn signals and hazards, handbrake, lights (incl. front fog/aux), fuel level, coolant and oil temperature, outside temperature, backlight brightness, drive mode, MPG bar, odometer/trip counter (`0x2BB`, 1 cm resolution — matches distance driven), clock (`0x39E`), Check Control warnings (Auto Hold, neutral, overheat, Check Engine, 160 km/h, DSC, doors, TPMS), steering-wheel BC button and extended gateway keep-alive frames. For ETS2, paste the updated `simhub/custom_serial_message.js` (sends temperatures, brightness, gear index, fog/aux light and check-engine fields). Manual Serial Monitor test commands are listed in `firmware/f10_leonardo/f10_leonardo.ino`.
 
 > Not affiliated with BMW AG. Use at your own risk.
 

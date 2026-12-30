@@ -378,8 +378,11 @@ void sendDistanceFrames() {
   };
   sendCRC(0x2BB, mpg2, 4, 0xDE);
 
-  // Equivalent of upstream speed*2.9 at 10 Hz, but called at 50 Hz.
-  distanceAccumulator += (float)speedKmh * 0.08f;
+  // BMW 0x2BB "distance vehicle": 16-bit counter with 1 cm resolution
+  // (100 000 counts per km). Called at 50 Hz:
+  //   increment = speed[km/h] * (100000 / 3600) / 50 = speed * 0.5555556
+  // This makes the trip/odometer advance exactly with real distance driven.
+  distanceAccumulator += smoothSpeedKmh * 0.5555556f;
   if (distanceAccumulator >= 1.0f) {
     uint16_t add = (uint16_t)distanceAccumulator;
     distanceAccumulator -= (float)add;
